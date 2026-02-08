@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Poster Paksaan Prestasi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Base Setup */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Hide default scrollbars */
+            background-color: #1a1a1a;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            user-select: none; /* Prevent text selection while dragging */
+        }
+
+        /* Viewport Container - The Window */
+        #viewport {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: grab;
+            position: relative;
+        }
+
+        #viewport:active {
+            cursor: grabbing;
+        }
+
+        /* The Scalable Content Wrapper */
+        #content-wrapper {
+            transform-origin: center center;
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+
+        /* The Poster Itself - Fixed Width, Dynamic Height */
+        #poster {
+            width: 1080px;  /* High Res Width */
+            min-height: 1920px; /* Start with standard ratio */
+            height: auto; /* Allow expansion based on content */
+            background: #0f0f0f;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* UI Overlay Controls */
+        #ui-overlay {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: white;
+            z-index: 1000;
+            pointer-events: none;
+            font-size: 14px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+        }
+
+        /* Poster Styling Specifics */
+        .font-impact { font-family: 'Anton', sans-serif; }
+        .font-header { font-family: 'Oswald', sans-serif; }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .solution-section {
+            background: linear-gradient(180deg, #0f0f0f 0%, #134e4a 100%);
+        }
+
+        /* Texture Overlay */
+        .texture {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'%3E%3Cpath d='M5 0h1v1H5V0zM0 5h1v1H0V5z'/%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Instructions Overlay -->
+    <div id="ui-overlay">
+        <i class="fas fa-mouse"></i> Scroll untuk Zoom &bull; <i class="fas fa-hand-paper"></i> Tarik untuk Geser
+    </div>
+
+    <!-- Main Viewport -->
+    <div id="viewport">
+        <div id="content-wrapper">
+            <!-- The Poster Canvas (1080x1920) -->
+            <div id="poster">
+                <div class="texture"></div>
+
+                <!-- HERO SECTION -->
+                <div class="p-12 pt-20 relative">
+                    <div class="absolute top-0 right-0 p-8 opacity-20">
+                        <i class="fas fa-brain text-9xl"></i>
+                    </div>
+                    <h3 class="text-3xl tracking-[0.5em] text-gray-400 font-header uppercase mb-2">Mental Health Issue</h3>
+                    <h1 class="text-[8rem] leading-[0.85] font-impact uppercase text-white mb-4">
+                        Toxic<br>
+                        <span class="gradient-text">Success</span>
+                    </h1>
+                    <div class="w-full h-2 bg-red-600 mb-8"></div>
+                    <p class="text-2xl font-light leading-relaxed text-gray-300">
+                        <strong class="text-white">Paksaan prestasi</strong> atau tekanan berlebih untuk selalu unggul sering membuat seseorang mengabaikan kesejahteraan diri demi validasi eksternal.
+                    </p>
+                </div>
+
+                <!-- SECTION 1: DAMPAK MENTAL (Grid Layout) -->
+                <div class="px-12 py-6">
+                    <h2 class="text-4xl font-header font-bold mb-6 border-l-8 border-red-500 pl-4">1. GANGGUAN MENTAL</h2>
+                    <div class="grid grid-cols-2 gap-6">
+                        <!-- Card 1 -->
+                        <div class="glass-card p-6 border-t-4 border-t-red-500">
+                            <h3 class="text-3xl font-header mb-2 text-red-400">ANXIETY</h3>
+                            <p class="text-lg text-gray-400">Ketakutan kronis akan kegagalan. Cemas berlebih saat tidak memenuhi standar.</p>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="glass-card p-6 border-t-4 border-t-orange-500">
+                            <h3 class="text-3xl font-header mb-2 text-orange-400">BURNOUT</h3>
+                            <p class="text-lg text-gray-400">Kelelahan fisik & emosional ekstrem akibat target yang tidak realistis.</p>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="glass-card p-6 border-t-4 border-t-yellow-500">
+                            <h3 class="text-2xl font-header mb-2 text-yellow-400">HIGH-FUNCTIONING DEPRESSION</h3>
+                            <p class="text-lg text-gray-400">Terlihat "sukses" di luar, namun hancur dan lelah di dalam.</p>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="glass-card p-6 border-t-4 border-t-purple-500">
+                            <h3 class="text-2xl font-header mb-2 text-purple-400">TOXIC PERFECTIONISM</h3>
+                            <p class="text-lg text-gray-400">"Kurang dari sempurna = Gagal Total". Pola pikir yang menyiksa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: DAMPAK PSIKOLOGIS (List Layout) -->
+                <div class="px-12 py-8 bg-zinc-900 bg-opacity-50 my-4">
+                    <h2 class="text-4xl font-header font-bold mb-8 text-white flex items-center">
+                        <span class="bg-white text-black px-3 py-1 mr-4">2</span> DAMPAK PSIKOLOGIS
+                    </h2>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <div class="bg-red-600 p-3 rounded-lg mr-5 mt-1"><i class="fas fa-ban text-2xl"></i></div>
+                            <div>
+                                <h4 class="text-2xl font-bold text-red-100">Takut Gagal (Fear of Failure)</h4>
+                                <p class="text-xl text-gray-400">Menghambat kreativitas & keberanian mencoba hal baru.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-red-600 p-3 rounded-lg mr-5 mt-1"><i class="fas fa-user-tag text-2xl"></i></div>
+                            <div>
+                                <h4 class="text-2xl font-bold text-red-100">Self-Worth Semu</h4>
+                                <p class="text-xl text-gray-400">Merasa berharga HANYA jika nilainya bagus.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-red-600 p-3 rounded-lg mr-5 mt-1"><i class="fas fa-skull-crossbones text-2xl"></i></div>
+                            <div>
+                                <h4 class="text-2xl font-bold text-red-100">Risiko Perilaku</h4>
+                                <p class="text-xl text-gray-400">Penyalahgunaan zat hingga <i>self-harm</i> pelarian stres.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- SECTION 3: PENYEBAB (Horizontal Bubbles) -->
+                <div class="px-12 py-6">
+                    <h2 class="text-center text-3xl font-header text-gray-500 mb-6 uppercase tracking-widest">Akar Masalah</h2>
+                    <div class="flex justify-between gap-4">
+                        <div class="bg-zinc-800 rounded-3xl p-6 text-center flex-1">
+                            <i class="fas fa-users text-4xl text-blue-400 mb-3"></i>
+                            <h4 class="font-bold text-xl">Ekspektasi</h4>
+                            <p class="text-sm text-gray-400 mt-2">Tuntutan Orang Tua & Sekolah</p>
+                        </div>
+                        <div class="bg-zinc-800 rounded-3xl p-6 text-center flex-1">
+                            <i class="fas fa-hashtag text-4xl text-pink-400 mb-3"></i>
+                            <h4 class="font-bold text-xl">Media Sosial</h4>
+                            <p class="text-sm text-gray-400 mt-2">Komparasi pencapaian tanpa henti</p>
+                        </div>
+                        <div class="bg-zinc-800 rounded-3xl p-6 text-center flex-1">
+                            <i class="fas fa-chart-line text-4xl text-green-400 mb-3"></i>
+                            <h4 class="font-bold text-xl">Ekonomi</h4>
+                            <p class="text-sm text-gray-400 mt-2">Ketakutan masa depan finansial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 4: SOLUSI (Color Change) -->
+                <div class="solution-section mt-8 rounded-t-[60px] p-12 pb-24 relative overflow-hidden">
+                    <!-- Decor -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-teal-500 blur-[100px] opacity-30"></div>
+
+                    <h2 class="text-5xl font-impact text-white mb-2">BREAK THE CYCLE</h2>
+                    <p class="text-teal-200 text-2xl mb-10">Ubah Paradigma: Dari "Achievement" ke "Mattering"</p>
+
+                    <div class="space-y-8 relative z-10">
+                        <!-- Solution 1 -->
+                        <div class="flex items-center bg-white bg-opacity-10 p-6 rounded-2xl border border-teal-500/30">
+                            <div class="text-5xl font-bold text-teal-300 mr-6">01</div>
+                            <div>
+                                <h3 class="text-3xl font-header font-bold">MATTERING</h3>
+                                <p class="text-xl">Hargai anak sebagai <span class="text-teal-300 font-bold">Manusia Seutuhnya</span>, bukan mesin pencetak nilai.</p>
+                            </div>
+                        </div>
+
+                        <!-- Solution 2 -->
+                        <div class="flex items-center bg-white bg-opacity-10 p-6 rounded-2xl border border-teal-500/30">
+                            <div class="text-5xl font-bold text-teal-300 mr-6">02</div>
+                            <div>
+                                <h3 class="text-3xl font-header font-bold">BALANCE</h3>
+                                <p class="text-xl">Izinkan waktu untuk istirahat, hobi, dan relasi sosial. Hidup butuh jeda.</p>
+                            </div>
+                        </div>
+
+                        <!-- Solution 3 -->
+                        <div class="flex items-center bg-white bg-opacity-10 p-6 rounded-2xl border border-teal-500/30">
+                            <div class="text-5xl font-bold text-teal-300 mr-6">03</div>
+                            <div>
+                                <h3 class="text-3xl font-header font-bold">LISTEN</h3>
+                                <p class="text-xl">Dengarkan ketakutan mereka. Jangan hanya menuntut hasil.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Quote -->
+                    <div class="mt-16 text-center border-t border-teal-700 pt-8">
+                        <p class="text-2xl font-serif italic text-teal-100">
+                            "Kesehatan mental yang baik adalah pondasi prestasi.<br>
+                            Tanpanya, kesuksesan hanyalah bom waktu."
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Script -->
+    <script>
+        const viewport = document.getElementById('viewport');
+        const contentWrapper = document.getElementById('content-wrapper');
+        const poster = document.getElementById('poster');
+
+        let scale = 1;
+        let pX = 0;
+        let pY = 0;
+        let isDragging = false;
+        let startX, startY;
+
+        // Initialize Scale to fit screen height initially
+        function initFit() {
+            const vH = window.innerHeight;
+            // Dapatkan tinggi poster yang sebenarnya (sekarang dinamis)
+            const pH = poster.offsetHeight; 
+            
+            // Fit height with a bit of padding
+            scale = (vH / pH) * 0.95;
+            
+            // Re-center logic
+            pX = 0;
+            pY = 0;
+            updateTransform();
+        }
+
+        function updateTransform() {
+            // Limit scale (min 0.1, max 3)
+            scale = Math.min(Math.max(0.1, scale), 3);
+            contentWrapper.style.transform = `translate(${pX}px, ${pY}px) scale(${scale})`;
+        }
+
+        // --- ZOOM (Scroll Wheel) ---
+        viewport.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const scaleAmount = -e.deltaY * 0.001;
+            scale += scaleAmount;
+            updateTransform();
+        }, { passive: false });
+
+        // --- PAN (Mouse Drag) ---
+        viewport.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX - pX;
+            startY = e.clientY - pY;
+            viewport.style.cursor = 'grabbing';
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+            viewport.style.cursor = 'grab';
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            pX = e.clientX - startX;
+            pY = e.clientY - startY;
+            updateTransform();
+        });
+
+        // --- TOUCH SUPPORT (Basic) ---
+        let lastTouchX, lastTouchY;
+        
+        viewport.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                isDragging = true;
+                lastTouchX = e.touches[0].clientX;
+                lastTouchY = e.touches[0].clientY;
+            }
+        });
+
+        viewport.addEventListener('touchmove', (e) => {
+            if (isDragging && e.touches.length === 1) {
+                e.preventDefault(); // Prevent standard scroll
+                const touch = e.touches[0];
+                const deltaX = touch.clientX - lastTouchX;
+                const deltaY = touch.clientY - lastTouchY;
+                
+                pX += deltaX;
+                pY += deltaY;
+                
+                lastTouchX = touch.clientX;
+                lastTouchY = touch.clientY;
+                
+                updateTransform();
+            }
+        }, { passive: false });
+
+        viewport.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+
+        // Initial setup
+        window.addEventListener('resize', initFit);
+        // Wait for fonts/images to load to get correct height
+        window.onload = initFit; 
+
+    </script>
+</body>
+</html>
